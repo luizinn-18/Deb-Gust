@@ -1,0 +1,211 @@
+<html>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .container {
+    text-align: center;
+    background: white;
+    padding: 50px;
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+    max-width: 650px;
+    width: 95%;
+    border: 1px solid #e0e0e0;
+  }
+  
+  .decorative-top {
+    font-size: 28px;
+    margin-bottom: 15px;
+    letter-spacing: 6px;
+  }
+  
+  h1 {
+    color: #2c3e50;
+    font-size: 36px;
+    margin-bottom: 10px;
+    font-weight: 300;
+    letter-spacing: 2px;
+  }
+  
+  .names {
+    font-size: 22px;
+    color: #4a5568;
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+  
+  .names .and {
+    color: #2c3e50;
+    font-weight: 500;
+    margin: 0 6px;
+  }
+  
+  .location {
+    font-size: 14px;
+    color: #7a8a99;
+    margin-bottom: 35px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 16px;
+    margin: 35px 0;
+  }
+  
+  .countdown-item {
+    background: linear-gradient(180deg, #f9f9f9 0%, #f3f3f3 100%);
+    border: 1.5px solid #d4d4d4;
+    border-radius: 8px;
+    padding: 24px 14px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .countdown-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(44, 62, 80, 0.1);
+    border-color: #b0b0b0;
+  }
+  
+  .countdown-number {
+    font-size: 42px;
+    font-weight: 300;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+  
+  .countdown-label {
+    font-size: 11px;
+    color: #8a9aaa;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+  }
+  
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d4d4d4, transparent);
+    margin: 35px 0;
+  }
+  
+  .message {
+    font-size: 18px;
+    color: #2c3e50;
+    font-weight: 400;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+  }
+  
+  .decorative-bottom {
+    font-size: 24px;
+    letter-spacing: 10px;
+    margin-top: 20px;
+    color: #888;
+  }
+  
+  .date-info {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+  
+  .subtitle {
+    font-size: 13px;
+    color: #95a5a6;
+    margin-top: 25px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+</style>
+
+<div class="container">
+  <div class="decorative-top">💍 ·</div>
+  
+  <h1>Contagem Regressiva</h1>
+  
+  <div class="names">Debinha <span class="and">&</span> Gustavin</div>
+  
+  <div class="location">📍 FRANCA, SÃO PAULO</div>
+  
+  <div class="countdown">
+    <div class="countdown-item">
+      <div class="countdown-number" id="days">0</div>
+      <div class="countdown-label">Dias</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="hours">0</div>
+      <div class="countdown-label">Horas</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="minutes">0</div>
+      <div class="countdown-label">Minutos</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-number" id="seconds">0</div>
+      <div class="countdown-label">Segundos</div>
+    </div>
+  </div>
+  
+  <div class="divider"></div>
+  
+  <div class="date-info">📅 15 de Maio de 2027</div>
+  
+  <div class="message">O grande dia está chegando</div>
+  
+  <div class="subtitle">Acompanhe a contagem regressiva</div>
+  
+  <div class="decorative-bottom">· 💍 ·</div>
+</div>
+
+<script>
+  function updateCountdown() {
+    const targetDate = new Date('2027-05-15T00:00:00').getTime();
+    const now = new Date().getTime();
+    const difference = targetDate - now;
+    
+    if (difference > 0) {
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((difference / 1000 / 60) % 60);
+      const seconds = Math.floor((difference / 1000) % 60);
+      
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('minutes').textContent = minutes;
+      document.getElementById('seconds').textContent = seconds;
+    } else {
+      document.getElementById('days').textContent = '0';
+      document.getElementById('hours').textContent = '0';
+      document.getElementById('minutes').textContent = '0';
+      document.getElementById('seconds').textContent = '0';
+    }
+  }
+  
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</html>
